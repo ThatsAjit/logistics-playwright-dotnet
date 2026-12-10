@@ -21,7 +21,7 @@ Known app quirks (the site is a load-testing demo, not a real booking engine):
   code 888888, with a fresh numeric Id and the current date.
 - The purchase form has no validation; an empty form is accepted.
 
-## Features and scenarios (10)
+## Features and scenarios (15)
 
 | Feature (tag) | Scenario |
 |---|---|
@@ -33,6 +33,11 @@ Known app quirks (the site is a load-testing demo, not a real booking engine):
 | booking | Completing the purchase form shows a confirmation |
 | booking | Remember me can be ticked before purchase |
 | booking | The demo accepts an empty purchase form |
+| fares (`@fares`) | Every fare on the results page is a positive amount |
+| fares | The cheapest flight on a route can be chosen |
+| fares | The total cost is the price plus the fees and taxes |
+| fares | The destination of the week opens the vacation page |
+| fares | The brand link returns from the results to the search page |
 
 ## Running
 
@@ -78,8 +83,8 @@ BlazeDemoTests.csproj
 appsettings.json
 reqnroll.json
 GlobalUsings.cs
-Features/                  search, booking
-Steps/                     SearchSteps, BookingSteps
+Features/                  search, booking, fares
+Steps/                     SearchSteps, BookingSteps, FareSteps
 Support/Hooks.cs           browser per run, context per scenario, trace + screenshot on failure
 Support/ScenarioState.cs   state shared between steps, table helpers
 Support/TestConfig.cs      settings with env overrides

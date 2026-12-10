@@ -34,6 +34,32 @@ public class FlightsPage : BasePage
         return result;
     }
 
+    /// <summary>The Price column without its currency sign, e.g. "472.56", one entry per flight.</summary>
+    public async Task<IReadOnlyList<string>> FaresAsync()
+    {
+        var fares = new List<string>();
+        foreach (var row in await Rows.AllAsync())
+        {
+            fares.Add((await row.Locator("td").Last.InnerTextAsync()).Trim().TrimStart('$'));
+        }
+        return fares;
+    }
+
+    /// <summary>1-based index of the flight with the lowest fare.</summary>
+    public async Task<int> CheapestFlightIndexAsync()
+    {
+        var fares = (await FaresAsync()).Select(f => decimal.Parse(f, System.Globalization.CultureInfo.InvariantCulture)).ToList();
+        return fares.IndexOf(fares.Min()) + 1;
+    }
+
+    /// <summary>The "Travel The World" brand link in the navbar returns to the search page.</summary>
+    public async Task<HomePage> GoHomeAsync()
+    {
+        await Page.Locator("a.brand[href='index.php']").ClickAsync();
+        await Page.Locator("select[name='fromPort']").WaitForAsync();
+        return new HomePage(Page);
+    }
+
     /// <summary>1-based row index.</summary>
     public async Task<PurchasePage> ChooseFlightAsync(int index)
     {

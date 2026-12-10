@@ -28,6 +28,14 @@ public class HomePage : BasePage
     private static async Task<IReadOnlyList<string>> OptionsAsync(ILocator select) =>
         (await select.Locator("option").AllInnerTextsAsync()).Select(t => t.Trim()).ToList();
 
+    /// <summary>The "destination of the week" link under the search form opens the vacation page; returns its title.</summary>
+    public async Task<string> OpenDestinationOfTheWeekAsync()
+    {
+        await Page.Locator("a[href='vacation.html']").ClickAsync();
+        await Page.WaitForURLAsync(url => url.Contains("vacation"));
+        return (await Page.TitleAsync()).Trim();
+    }
+
     public async Task<FlightsPage> FindFlightsAsync(string from, string to)
     {
         await From.SelectOptionAsync(new SelectOptionValue { Label = from });
