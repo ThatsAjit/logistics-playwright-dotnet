@@ -21,7 +21,7 @@ Known app quirks (the site is a load-testing demo, not a real booking engine):
   code 888888, with a fresh numeric Id and the current date.
 - The purchase form has no validation; an empty form is accepted.
 
-## Features and scenarios (21)
+## Features and scenarios (23)
 
 | Feature (tag) | Scenario |
 |---|---|
@@ -38,7 +38,7 @@ Known app quirks (the site is a load-testing demo, not a real booking engine):
 | fares | The total cost is the price plus the fees and taxes |
 | fares | The destination of the week opens the vacation page |
 | fares | The brand link returns from the results to the search page |
-| details (`@details`) | The results headers name the searched cities and every route lists five flights |
+| details (`@details`) | The results headers name the searched cities and every route lists five flights (Portland to Berlin, San Diego to Rome, Mexico City to Dublin) |
 | details | The flights are operated by four airlines |
 | details | The purchase form pre-fills the card expiry and leaves Remember me unticked |
 | details | The purchase form hints every text field with a placeholder |
