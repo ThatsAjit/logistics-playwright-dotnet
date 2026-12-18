@@ -34,6 +34,13 @@ public class FlightsPage : BasePage
         return result;
     }
 
+    /// <summary>The column headers of the results table; Departs and Arrives carry the searched cities.</summary>
+    public async Task<IReadOnlyList<string>> ColumnHeadersAsync() =>
+        (await Page.Locator("table th").AllInnerTextsAsync()).Select(t => t.Trim()).ToList();
+
+    /// <summary>The Airline column, one entry per flight.</summary>
+    public async Task<IReadOnlyList<string>> AirlinesAsync() => (await FlightsAsync()).Select(f => f[1]).ToList();
+
     /// <summary>The Price column without its currency sign, e.g. "472.56", one entry per flight.</summary>
     public async Task<IReadOnlyList<string>> FaresAsync()
     {

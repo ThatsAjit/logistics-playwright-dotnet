@@ -76,6 +76,15 @@ public class PurchasePage : BasePage
         return this;
     }
 
+    /// <summary>The current value of a text field, by the same keys as FillAsync(); the demo pre-fills month and year.</summary>
+    public async Task<string> FieldValueAsync(string key) => (await Field(key).InputValueAsync()).Trim();
+
+    /// <summary>The placeholder hint of a text field, by the same keys as FillAsync().</summary>
+    public async Task<string> PlaceholderAsync(string key) => (await Field(key).GetAttributeAsync("placeholder") ?? "").Trim();
+
+    private ILocator Field(string key) =>
+        FieldIds.TryGetValue(key, out var id) ? Page.Locator($"#{id}") : throw new ArgumentException($"Unknown purchase form field: {key}");
+
     public Task SetRememberMeAsync(bool ticked) => RememberMe.SetCheckedAsync(ticked);
 
     public Task<bool> IsRememberMeTickedAsync() => RememberMe.IsCheckedAsync();

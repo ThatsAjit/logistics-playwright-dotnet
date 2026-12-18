@@ -104,39 +104,39 @@ namespace BlazeDemoTests.Features
 #line 8
     await testRunner.GivenAsync("I open the travel agency", ((string)(null)), ((global::Reqnroll.Table)(null)), "Given ");
 #line hidden
-                global::Reqnroll.Table table5 = new global::Reqnroll.Table(new string[] {
+                global::Reqnroll.Table table10 = new global::Reqnroll.Table(new string[] {
                             "Paris"});
-                table5.AddRow(new string[] {
+                table10.AddRow(new string[] {
                             "Philadelphia"});
-                table5.AddRow(new string[] {
+                table10.AddRow(new string[] {
                             "Boston"});
-                table5.AddRow(new string[] {
+                table10.AddRow(new string[] {
                             "Portland"});
-                table5.AddRow(new string[] {
+                table10.AddRow(new string[] {
                             "San Diego"});
-                table5.AddRow(new string[] {
+                table10.AddRow(new string[] {
                             "Mexico City"});
-                table5.AddRow(new string[] {
+                table10.AddRow(new string[] {
                             "São Paolo"});
 #line 9
-    await testRunner.ThenAsync("the departure cities are:", ((string)(null)), table5, "Then ");
+    await testRunner.ThenAsync("the departure cities are:", ((string)(null)), table10, "Then ");
 #line hidden
-                global::Reqnroll.Table table6 = new global::Reqnroll.Table(new string[] {
+                global::Reqnroll.Table table11 = new global::Reqnroll.Table(new string[] {
                             "Buenos Aires"});
-                table6.AddRow(new string[] {
+                table11.AddRow(new string[] {
                             "Rome"});
-                table6.AddRow(new string[] {
+                table11.AddRow(new string[] {
                             "London"});
-                table6.AddRow(new string[] {
+                table11.AddRow(new string[] {
                             "Berlin"});
-                table6.AddRow(new string[] {
+                table11.AddRow(new string[] {
                             "New York"});
-                table6.AddRow(new string[] {
+                table11.AddRow(new string[] {
                             "Dublin"});
-                table6.AddRow(new string[] {
+                table11.AddRow(new string[] {
                             "Cairo"});
 #line 17
-    await testRunner.AndAsync("the destination cities are:", ((string)(null)), table6, "And ");
+    await testRunner.AndAsync("the destination cities are:", ((string)(null)), table11, "And ");
 #line hidden
             }
             await this.ScenarioCleanupAsync();
